@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css')}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <div class="Logo">
+                <h2>Logo</h2>
+            </div>
+
+            <div class="acceder" id="User">
+                <button>
+                    <i class="fa-solid fa-circle-user"></i>
+                    <p>Usuario</p>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="Contenedor1">
+            <div class="contenedor-imagen">
+                <h2>Reserva tu sala de reunion en cuestion de segundos</h2>
+                <p>Elige la sala que se ajuste a tus necesidades, selecciona la fecha y hora, y confirma tu reserva al instante</p>
+            </div>
+
+            <div class="Menu ocultar">
+                <ul class="lista">
+                    <li class="One"><a href="{{ url_for('ver_las_reservas') }}">Ver las reservas</a></li>
+                    <li class="Two"><a href="{{ url_for('ver_las_salas_registradas') }}">Ver las salas</a></li>
+                    <li class="Three"><a href="{{url_for('logout')}}">Cerrar Sesion</a></li>
+                </ul>
+            </div>
+
+            <div class="salas-section">
+                <div class="salas-title">
+                    <h2>Nuestras Salas de Reuniones</h2>
+                    <p>Espacios diseñados para cada tipo de reunión, equipados con la mejor tecnología</p>
+                </div>
+                
+                <div class="salas-grid">
+                    <div class="sala-card">
+                        <div class="sala-image">
+                            <img src="{{ url_for('static', filename='Img/sala 1.jpg')}}" alt="Sala Ejecutiva">
+                        </div>
+                        <div class="sala-details">
+                            <h3>Sala Aurora</h3>
+                            <p class="sala-capacity">Capacidad: 80 personas</p>
+                            <div class="sala-features">
+                                <span class="feature">Proyector</span>
+                                <span class="feature">Videoconferencia</span>
+                                <span class="feature">Pizarra</span>
+                            </div>
+                            <button class="reservar-btn"><a href="{{url_for('Sala1')}}">Reservar</a></button>
+                        </div>
+                    </div>
+                    
+                    <div class="sala-card">
+                        <div class="sala-image">
+                            <img src="{{ url_for('static', filename='Img/sala 1.jpg')}}" alt="Sala Creativa">
+                        </div>
+                        <div class="sala-details">
+                            <h3>Sala Zafiro</h3>
+                            <p class="sala-capacity">Capacidad: 150 personas</p>
+                            <div class="sala-features">
+                                <span class="feature">Pizarra</span>
+                                <span class="feature">TV</span>
+                                <span class="feature">Mesas Modulares</span>
+                            </div>
+                            <button class="reservar-btn"><a href="{{url_for('Sala2')}}">Reservar</a></button>
+                        </div>
+                    </div>
+                    
+                    <div class="sala-card">
+                        <div class="sala-image">
+                            <img src="{{ url_for('static', filename='Img/sala 1.jpg')}}" alt="Sala Pequeña">
+                        </div>
+                        <div class="sala-details">
+                            <h3>Sala Ámbar</h3>
+                            <p class="sala-capacity">Capacidad: 50 personas</p>
+                            <div class="sala-features">
+                                <span class="feature">TV</span>
+                                <span class="feature">Pizarra</span>
+                            </div>
+                            <button class="reservar-btn"><a href="{{url_for('Sala3')}}">Reservar</a></button>
+                        </div>
+                    </div>
+                    
+                    <div class="sala-card">
+                        <div class="sala-image">
+                            <img src="{{ url_for('static', filename='Img/sala 1.jpg')}}" alt="Sala Mediana">
+                        </div>
+                        <div class="sala-details">
+                            <h3>Sala Mirador 30</h3>
+                            <p class="sala-capacity">Capacidad: 30 personas</p>
+                            <div class="sala-features">
+                                <span class="feature">Proyector</span>
+                                <span class="feature">Pizarra</span>
+                            </div>
+                            <button class="reservar-btn"><a href="{{url_for('Sala4')}}">Reservar</a></button>
+                        </div>
+                    </div>
+                    
+                    <div class="sala-card">
+                        <div class="sala-image">
+                            <img src="{{ url_for('static', filename='Img/sala 1.jpg')}}" alt="Sala Grande">
+                        </div>
+                        <div class="sala-details">
+                            <h3>Sala Diamante</h3>
+                            <p class="sala-capacity">Capacidad: 300 personas</p>
+                            <div class="sala-features">
+                                <span class="feature">Proyector</span>
+                                <span class="feature">Videoconferencia</span>
+                            </div>
+                            <button class="reservar-btn"><a href="{{url_for('Sala5')}}">Reservar</a></button>
+                        </div>
+                    </div>
+                    
+                    <div class="sala-card">
+                        <div class="sala-image">
+                            <img src="{{ url_for('static', filename='Img/sala 1.jpg')}}" alt="Sala de Conferencias">
+                        </div>
+                        <div class="sala-details">
+                            <h3>Sala Esmeraldas</h3>
+                            <p class="sala-capacity">Capacidad: 120 personas</p>
+                            <div class="sala-features">
+                                <span class="feature">Proyector</span>
+                                <span class="feature">Videoconferencia</span>
+                                <span class="feature">Sonido</span>
+                            </div>
+                            <button class="reservar-btn"><a href="{{url_for('Sala6')}}">Reservar</a></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="{{url_for('static', filename='JavaScript/Menu.js')}}"></script>
+
+</body>
+</html>

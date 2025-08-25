@@ -1,0 +1,668 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body{
+    background-color: #f0f4f3;
+}
+
+.contenedor{
+    width: 100%;
+    height: 100px;
+    background-color: #102E50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.acceder button{
+    border: 2px solid white;
+    width: 200px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    position: absolute;
+    border: none;
+    top: -25px;
+    left: -15px;
+}
+
+.Logo{
+    position: absolute;
+    left: 15px;
+    color: white;
+}
+
+.acceder button{
+    text-decoration: none;
+    color: #102E50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.acceder p{
+    font-size: 18px;
+    transform: translateX(5px);
+}
+
+.acceder i{
+    font-size: 25px;
+    transform: translateY(1px);
+    position: relative;
+    right: 5px;
+}
+
+.Menu{
+    width: 200px;
+    height: auto; /* Cambiado a auto para adaptarse al contenido */
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    position: absolute;
+    right: 15px;
+    z-index: 100;
+    top: 85px;
+    color: white;
+    padding: 10px 0; /* Añadido padding para mejor espaciado */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Añadida sombra */
+    transition: opacity 0.3s ease; /* Transición suave */
+}
+
+.Menu .lista a{
+    text-decoration: none;
+    color: #102E50;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.Menu li{
+    list-style: none;
+    margin: 10px;
+}
+
+.One:hover, .Two:hover, .Three:hover, .Four:hover{
+    text-decoration: underline;
+}
+
+.ocultar{
+    opacity: 0;
+    pointer-events: none; /* Evita interacciones cuando está oculto */
+}
+
+.Menu.Mostrar{
+    opacity: 1;
+    pointer-events: auto; /* Permite interacciones cuando está visible */
+}
+
+/* Estilos para la ventana modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-contenido {
+    background-color: white;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    animation: modalEntrada 0.3s ease;
+}
+
+@keyframes modalEntrada {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-contenido h2 {
+    color: #102E50;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.cerrar-modal:hover {
+    color: #102E50;
+}
+
+.form-grupo {
+    margin-bottom: 20px;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-grupo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+.form-grupo input:focus {
+    border-color: #102E50;
+    outline: none;
+}
+
+.registrar_sala button {
+    width: 100%;
+    padding: 12px;
+    background-color: #102E50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.registrar_sala button:hover {
+    background-color: #0a1e36;
+}
+
+/* Resto de los estilos existentes */
+.Sala{
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 15px;
+    margin: auto;
+    height: 800px;
+    position: relative;
+    overflow: hidden;
+}
+
+.Imagen-Sala{
+    margin-left: 20px;
+    width: 420px;
+    height: 320px;
+    margin-top: 50px;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+    position: absolute;
+    left: 100px;
+}
+
+.One{
+    width: 380px;
+    height: 300px;
+    margin-top: 10px;
+    border-radius: 15px;
+    margin-left: 10px;
+}
+
+.informacion-sala{
+    margin-left: 20px;
+    width: 420px;
+    height: 320px;
+    position: absolute;
+    left: 500px;
+    top: 150px;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+}
+
+.informacion-sala h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.4rem;
+    transform: translateY(45px);
+}
+
+.Franjas{
+    width: 920px;
+    position: absolute;
+    left: 25.5%;
+    top: 53%;
+    border-radius: 10px;
+    height: 128px;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+    background-color: white;
+}
+
+.Franjas h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.Franjas .Horas{
+    display: grid;
+    grid-template-columns: repeat(5, 1.3fr);
+    grid-gap: 10px;
+}
+
+.Horas .hora{
+    list-style: none;
+    margin-left: 40px;
+    margin-top: 15px;
+}
+
+.hora button{
+    border: none;
+    width: 100px;
+    height: 50px;
+    border-radius: 10px;
+    background-color: #f1f5f9;
+    color: black;
+    font-weight: bold;
+}
+
+.Horas-dias{
+    width: 920px;
+    height: 128px;
+    position: absolute;
+    left: 230px;
+    top: 600px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+}
+
+.Horas-dias h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.Horas-dias .horasd{
+    display: grid;
+    grid-template-columns: repeat(5, 1.3fr);
+    grid-gap: 5px;
+}
+
+.horasd .hora1{
+    list-style: none;
+    margin-left: 150px;
+    margin-top: 15px;
+}
+
+.btn-dia{
+    border: none;
+    width: 100px;
+    height: 50px;
+    border-radius: 10px;
+    background-color: #f1f5f9;
+    color: black;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btn-dia.selected{
+    background-color: #102E50;
+    color: white;
+    transition: 0.5s;
+}
+
+.enviar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 45px;
+}
+
+.enviar button{
+    width: 170px;
+    height: 60px;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    background-color: #102E50;
+    border: 2px solid white;
+    
+}
+
+.Horas-dias2{
+    width: 920px;
+    height: 128px;
+    position: absolute;
+    left: 25.5%;
+    top: 70%;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+}
+
+.Horas-dias2 h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.Horas-dias2 .horasd2{
+    display: grid;
+    grid-template-columns: repeat(5, 1.3fr);
+    grid-gap: 5px;
+}
+
+.horasd2 .hora2{
+    list-style: none;
+    margin-left: 150px;
+    margin-top: 15px;
+}
+
+.Horas-dias3{
+    width: 920px;
+    height: 128px;
+    position: absolute;
+    left: 25.5%;
+    top: 70%;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+}
+
+.Horas-dias3 h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.Horas-dias3 .horasd3{
+    display: grid;
+    grid-template-columns: repeat(5, 1.3fr);
+    grid-gap: 5px;
+}
+
+.horasd3 .hora3{
+    list-style: none;
+    margin-left: 150px;
+    margin-top: 15px;
+}
+
+.Horas-dias4{
+    width: 920px;
+    height: 128px;
+    position: absolute;
+    left: 25.5%;
+    top: 70%;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+}
+
+.Horas-dias4 h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.Horas-dias4 .horasd4{
+    display: grid;
+    grid-template-columns: repeat(5, 1.3fr);
+    grid-gap: 5px;
+}
+
+.horasd4 .hora4{
+    list-style: none;
+    margin-left: 150px;
+    margin-top: 15px;
+}
+
+.Horas-dias5{
+    width: 920px;
+    height: 128px;
+    position: absolute;
+    left: 25.5%;
+    top: 70%;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+}
+
+.Horas-dias5 h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.Horas-dias5 .horasd5{
+    display: grid;
+    grid-template-columns: repeat(5, 1.3fr);
+    grid-gap: 5px;
+}
+
+.horasd5 .hora5{
+    list-style: none;
+    margin-left: 150px;
+    margin-top: 15px;
+}
+
+.btn-dia1{
+    border: none;
+    width: 100px;
+    height: 50px;
+    border-radius: 10px;
+    background-color: #f1f5f9;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btn-dia:hover{
+    background-color: #102E50;
+    color: white;
+}
+
+.btn-dia1:hover{
+    background-color: #102E50;
+    color: white;
+}
+
+.btn-dia1.selected2{
+    background-color: #102E50;
+    color: white;
+    transition: 0.5s;
+}
+
+.enviar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-130px);
+}
+
+.Esconder{
+    display: none;
+}
+
+.mostrar{
+    display: block;
+}
+
+.mostrar1{
+    display: block;
+}
+
+.Digitar{
+    height: 80px;
+    width: 90%;
+    margin-top: 100px;
+    margin-left: 23px;
+    position: absolute;
+    top: 85px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+}
+
+.Digitar h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+    transform: translateY(5px);
+    font-weight: bold;
+}
+
+.Digitar input{
+    border: none;
+    background-color: rgb(196, 194, 194);
+    margin-left: 130px;
+    width: 80px;
+    height: 30px;
+    margin-left: 150px;
+    margin-top: 10px;
+    border-radius: 7px;
+    color: white;
+    padding: 0 20px;
+}
+
+.cantidad{
+    height: 80px;
+    width: 90%;
+    margin-top: 15px;
+    margin-left: 23px;
+    position: absolute;
+    top: 75px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+}
+
+.cantidad h2{
+    display: flex;
+    justify-content: center;
+    font-size: 15px;
+    align-items: center;
+    margin-top: 13px;
+    font-weight: bold;
+}
+
+.cantidad p{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width:1370px){
+    .informacion-sala{
+        position: absolute;
+        left: 10px;
+    }
+}
+
+@media (max-width: 1361px) {
+    
+    .contenedor{
+        overflow: hidden;
+    }
+
+    .acceder {
+        position: absolute;
+        left: 84%;
+    }
+    
+    .Logo {
+        right: 10px;
+    }
+    
+    .Sala {
+        position: relative;
+        left: 30px;
+    }
+
+    .informacion-sala{
+        margin-left: 750px;
+    }
+
+    .Franjas{
+        transform: translateX(-95px);
+    }
+
+    .Horas-dias{
+        transform: translateX(-95px);
+    }
+
+    .Horas-dias2{
+        transform: translateX(-95px);
+    }
+
+    .Horas-dias3{
+        transform: translateX(-95px);
+    }
+
+    .Horas-dias4{
+        transform: translateX(-95px);
+    }
+
+    .Horas-dias5{
+        transform: translateX(-95px);
+    }
+
+}
+
+/* Media queries para la ventana modal en dispositivos móviles */
+@media (max-width: 768px) {
+    .modal-contenido {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .form-grupo input {
+        padding: 10px;
+    }
+}

@@ -1,0 +1,186 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body{
+    background-color: #f8f9fa;
+}
+
+.Contenedor {
+    width: 100%;
+    height: 100px;
+    background-color: #102E50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.acceder button{
+    border: 2px solid white;
+    width: 200px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    position: absolute;
+    right: 15px;
+    top: 25px;
+    color: #102E50;
+}
+
+.acceder p{
+    transform: translateY(7px);
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.acceder i{
+    font-size: 1.1rem;
+    font-weight: bold;
+    transform: translateX(-10px);
+}
+
+.Logo a{
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.Menu{
+    width: 200px;
+    height: 120px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    position: absolute;
+    right: 15px;
+    z-index: 100;
+    top: 85px;
+    color: white;
+    border: 2px solid #102E50;
+}
+
+.Menu .lista a{
+    text-decoration: none;
+    color: #102E50;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.Menu li{
+    list-style: none;
+    margin: 10px;
+}
+
+.One:hover{
+    text-decoration: underline;
+}
+
+.Two:hover{
+    text-decoration: underline;
+}
+
+.Three:hover{
+    text-decoration: underline;
+}
+
+.ocultar{
+    opacity: 0;
+}
+
+.Menu.Mostrar{
+    opacity: 1;
+}
+
+/* Estilos para la navegación */
+.Navegacion {
+    display: flex;
+    align-items: center;
+    transform: translateY(50px);
+}
+
+.Opciones {
+    display: flex;
+    list-style: none;
+}
+
+/* Estilos para las tablas */
+.table {
+    margin-top: 60px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: #102E50;
+    color: white;
+}
+
+.table thead th {
+    border-color: #0a1e36;
+    font-weight: 500;
+    text-align: center;
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: #f8f9fa;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.table tbody td {
+    padding: 10px;
+    vertical-align: middle;
+    text-align: center;
+    border-color: #dee2e6;
+}
+
+/* Estilo para los enlaces de eliminar */
+.table a {
+    display: inline-block;
+    background-color: #0a1e36;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.table button{
+    border: none;
+}
+
+.table a:hover {
+    background-color: w;
+    text-decoration: none;
+}
+
+.col-md-4.offset-md-4 {
+    margin-top: 30px;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+tbody p {
+    padding: 20px;
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+}
+

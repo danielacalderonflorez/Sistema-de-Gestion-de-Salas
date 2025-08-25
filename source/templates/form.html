@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{url_for('static', filename='Css/formulario.css')}}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+
+    <header>
+        <div class="contenedor">
+            <div class="Logo">
+                <h2>Logo</h2>
+            </div>
+
+            <div class="acceder">
+                <a href="../templates/form.html">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <p>Iniciar Sesion</p>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="Cuerpo">
+            <div class="container">
+                <div class="container-form">
+                    <form class="Ingresar" action="/iniciar_sesion_admin" method="POST">
+                        <h2>Iniciar Sesion</h2>
+    
+                        <div class="container-input">
+                            <input type="email" name="Correo" id="" autocomplete="off" required placeholder="Correo Electronico">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+    
+                        <div class="container-input">
+                            <input type="password" name="pasword" id="Mostrar" autocomplete="off" required placeholder="Contraseña">
+                            <i class="fa-solid fa-lock" id="Icon" onclick="Mostrar_Contraseña()"></i>
+                        </div>
+    
+                        <div class="enviar">
+                            <input type="submit" value="Ingresar">
+                        </div>
+    
+                    </form>
+                </div>
+    
+                <div class="container-form">
+                    <form class="Registrar" action="" method="post">
+                        <h2>Registrarse</h2>
+    
+                        <div class="container-input">
+                            <input type="text" name="Nombre" id="" autocomplete="off" required placeholder="Nombre completo">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+    
+                        <div class="container-input">
+                            <input type="email" name="Correo" id="" autocomplete="off" required placeholder="Correo Electronico">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+    
+                        <div class="container-input">
+                            <input type="password" name="pasword" id="Mostrar2" autocomplete="off" required placeholder="Contraseña">
+                            <i class="fa-solid fa-lock" id="Icon2" onclick="Mostrar_Contraseña2()"></i>
+                        </div>
+    
+                        <div class="enviar">
+                            <input type="submit" value="Ingresar">
+                        </div>
+    
+                    </form>
+                </div>
+    
+                <div class="container-welcome">
+                    <div class="welcome-ingresar welcome">
+                        <h3>¡Bienvenido Usuario!</h3>
+                        <p>Ingrese los datos necesarios para acceder a todas las funciones del sitio</p>
+                        <button class="button" id="btn-Registrar">Registrarse</button>
+                    </div>
+    
+                    <div class="welcome-registrar welcome">
+                        <h3>¡Hola Usuario!</h3>
+                        <p>Registre los datos necesarios para acceder a todas las funciones del sitio</p>
+                        <button class="button" id="btn-Ingresar">Iniciar Sesion</button>
+                    </div>
+    
+                </div>
+    
+            </div>
+    
+        </section>
+    </main>
+    
+    <script src="../Static/JavaScript/index.js"></script>
+    <script src="../Static/JavaScript/Mostrar.js"></script>
+
+</body>
+</html>

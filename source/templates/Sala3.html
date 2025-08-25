@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='Css/Sala1.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="contenedor">
+            <div class="Logo">
+                <h2>Logo</h2>
+            </div>
+
+            <div class="acceder" id="User">
+                <button>
+                    <i class="fa-solid fa-circle-user"></i>
+                    <p>Usuario</p>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="Menu ocultar">
+            <ul class="lista">
+                <li class="One"><a href="{{ url_for('ver_las_reservas') }}">Ver las reservas</a></li>
+                <li class="Two"><a href="{{ url_for('ver_las_salas_registradas') }}">Ver las salas</a></li>
+                <li class="Three"><a href="{{url_for('logout')}}">Cerrar Sesion</a></li>
+            </ul>
+        </div>
+
+        <div id="modalRegistrarSala" class="modal">
+            <div class="modal-contenido">
+                <span class="cerrar-modal">&times;</span>
+                <h2>Registrar Nueva Sala</h2>
+                <form action="/registrar_salas" method="POST">
+                    <div class="form-grupo">
+                        <label for="nombre_sala">Nombre de la Sala</label>
+                        <input type="text" id="nombre_sala" placeholder="Nombre Sala" name="nombre_sala" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="cantidad_personas">Capacidad Máxima</label>
+                        <input type="number" id="cantidad_personas" placeholder="Cantidad máxima de personas" name="cantidad_personas" required>
+                    </div>
+                    <div class="registrar_sala">
+                        <button type="submit">Registrar Sala</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+        <form action="" method="post">
+            <div class="Sala">
+                <div class="Imagen-Sala">
+                    <img src="{{ url_for('static', filename='Img/sala 1.jpg')}}" alt="Sala" class="One">
+                </div>
+            </div>
+    
+            <div class="informacion-sala">
+                <h1>Nombre de la sala</h1>
+
+                <div class="cantidad">
+                    <h2>Cantidad Maxima de personas</h2>
+                    <p>50 personas</p>
+                </div>
+
+                <div class="Digitar">
+                    <h2>Digite la cantidad de personas</h2>
+                    <input type="text" oninput="this.value = this.value.replace(/[^0-9]/g, '')" name="" id="">
+                </div>
+
+            </div>
+    
+            <div class="Franjas">
+                <h2>Horarios disponibles</h2>
+                <ul class="Horas">
+                    <li class="hora" id="dia1">
+                        <label>
+                            <input type="checkbox" id="checkbox-lunes" hidden>
+                            <button type="button" data-dia="1" class="btn-dia">Lunes</button>
+                        </label>
+                    </li>
+
+                    <li class="hora" id="dia2">
+                        <label>
+                            <input type="checkbox" id="checkbox-martes" hidden>
+                            <button type="button" data-dia="2" class="btn-dia">Martes</button>
+                        </label>
+                    </li>
+
+                    <li class="hora" id="dia3">
+                        <label>
+                            <input type="checkbox" id="checkbox-miercoles" hidden>
+                            <button type="button" data-dia="3" class="btn-dia">Miercoles</button>
+                        </label>
+                    </li>
+
+                    <li class="hora" id="dia4">
+                        <label>
+                            <input type="checkbox" id="checkbox-jueves" hidden>
+                            <button type="button" data-dia="4" class="btn-dia">Jueves</button>
+                        </label>
+                    </li>
+
+                    <li class="hora" id="dia5">
+                        <label>
+                            <input type="checkbox" id="checkbox-viernes" hidden>
+                            <button type="button" data-dia="5" class="btn-dia">Viernes</button>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="Horas-dias-container Horas-dias mostrar1">
+                <h2>Horas disponibles</h2>
+
+                <ul class="horasd">
+                    <li class="hora1">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">8:30</button>
+                        </label>
+                    </li>
+
+                    <li class="hora1">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">15:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora1">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">19:00</button>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="Horas-dias-container Horas-dias2 Esconder">
+                <h2>Horas disponibles</h2>
+
+                <ul class="horasd2">
+                    <li class="hora2">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">9:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora2">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">14:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora2">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">18:00</button>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="Horas-dias-container Horas-dias3 Esconder">
+                <h2>Horas disponibles</h2>
+
+                <ul class="horasd3">
+                    <li class="hora3">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">13:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora3">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">16:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora3">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">21:00</button>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="Horas-dias-container Horas-dias4 Esconder">
+                <h2>Horas disponibles</h2>
+
+                <ul class="horasd4">
+                    <li class="hora4">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">14:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora4">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">17:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora4">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">22:00</button>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="Horas-dias-container Horas-dias5 Esconder">
+                <h2>Horas disponibles</h2>
+
+                <ul class="horasd5">
+                    <li class="hora5">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">10:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora5">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">13:00</button>
+                        </label>
+                    </li>
+
+                    <li class="hora5">
+                        <label>
+                            <input type="checkbox" id="MyCheckbox" hidden>
+                            <button type="button" id="buton" class="btn-dia1">19:00</button>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="enviar">
+                <button type="submit">Reservar</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="{{ url_for('static', filename='JavaScript/ocultar.js')}}"></script>
+
+    <script src="{{url_for('static', filename='JavaScript/Menu.js')}}"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos de la modal
+            const modal = document.getElementById('modalRegistrarSala');
+            const btnAbrirModal = document.getElementById('registrarSalaBtn');
+            const btnCerrarModal = document.querySelector('.cerrar-modal');
+            
+            // Abrir la modal al hacer clic en "Registrar sala" en el menú
+            btnAbrirModal.addEventListener('click', function(event) {
+                event.preventDefault();
+                modal.style.display = 'flex';
+                // Ocultar el menú flotante cuando se abre la modal
+                document.querySelector('.Menu').classList.remove('Mostrar');
+            });
+            
+            // Cerrar la modal al hacer clic en la X
+            btnCerrarModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            // Cerrar la modal al hacer clic fuera de ella
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

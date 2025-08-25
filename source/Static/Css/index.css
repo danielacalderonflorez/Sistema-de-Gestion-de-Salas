@@ -1,0 +1,352 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    background-color: #f0f4f3;
+}
+
+.contenedor {
+    width: 100%;
+    height: 100px;
+    background-color: #102E50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+}
+
+.acceder {
+    border: 2px solid white;
+    width: 200px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.Menu{
+    width: 200px;
+    height: 120px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    position: absolute;
+    right: 50px;
+    z-index: 0;
+    top: -15px;
+}
+
+.Menu .lista a{
+    text-decoration: none;
+    color: #102E50;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.Menu li{
+    list-style: none;
+    margin: 10px;
+}
+
+.One:hover{
+    text-decoration: underline;
+}
+
+.Two:hover{
+    text-decoration: underline;
+}
+
+.Three:hover{
+    text-decoration: underline;
+}
+
+.ocultar{
+    opacity: 0;
+}
+
+.Menu.Mostrar{
+    opacity: 1;
+}
+
+.Logo {
+    color: white;
+}
+
+.acceder button {
+    text-decoration: none;
+    color: #102E50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.acceder p {
+    font-size: 18px;
+    margin-left: 5px;
+}
+
+.acceder i {
+    font-size: 25px;
+}
+
+.Contenedor1{
+    width: 100%;
+    margin: auto;
+    max-width: 1500px;
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.contenedor-imagen{
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(to right, #9cbefab9, #6190e888), url(../Img/Sala.jpg);
+    background: linear-gradient(to right, #a7bfe896, #aec6f367), url(../Img/Sala.jpg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    padding: 35px;
+    margin-bottom: 50px;
+}
+
+.contenedor-imagen h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 20vh;
+    font-weight: bold;
+    color: white;
+    font-size: 2rem;
+    transform: translateY(50px);
+}
+
+.contenedor-imagen p{
+    color: white;
+    font-size: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Nuevos estilos para la sección de salas */
+.salas-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.salas-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.salas-title h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #102E50;
+    margin-bottom: 10px;
+}
+
+.salas-title p {
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.salas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.sala-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.sala-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.sala-image {
+    height: 180px;
+    overflow: hidden;
+}
+
+.sala-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sala-details {
+    padding: 20px;
+}
+
+.sala-details h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #102E50;
+}
+
+.sala-capacity {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.sala-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.feature {
+    background-color: #f0f4f3;
+    color: #102E50;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.reservar-btn a{
+    background-color: #102E50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none;
+}
+
+.reservar-btn{
+    border: none;
+}
+
+
+/* Responsive para la sección de salas */
+@media (max-width: 1024px) {
+    .salas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .salas-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .salas-section {
+        width: 95%;
+    }
+}
+
+/* Mantener los estilos originales que no se modifican */
+.Wrapper{
+    max-width: 1100px;
+    width: 75%;
+}
+
+.Wrapper .Salas{
+    display: grid;
+    grid-template-columns: repeat(2, 1.3fr);
+    grid-gap: 20px;
+}
+
+.Salas .One{
+    height: 250px;
+    list-style: none;
+    border-radius: 15px;
+    margin-left: -250px;
+}
+
+.One .Sala .Sala-Imagen{
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    margin-left: 40px;
+    margin-top: 10px;
+    border-radius: 40px;
+}
+
+.Pie-pagina{
+    width: 100%;
+    margin-top: 30px;
+    height: 300px;
+    background-color: #102E50;
+    overflow: hidden;
+}
+
+.Pie-pagina .Grupo-1{
+    width: 100%;
+    margin: auto;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 50px;
+    padding: 45px 0px;
+}
+
+.Pie-pagina .Grupo-1 .Box figure{
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.Pie-pagina .Grupo-1 .Box figure img{
+    width: 250px;
+}
+
+.Pie-pagina .Grupo-1 .Box h2{
+    margin-bottom: 25px;
+    font-size: 20px;
+}
+
+.Pie-pagina .Grupo-1 .Box p{
+    margin-bottom: 10px;
+}
+
+.Pie-pagina .Grupo-1 .Red-Socal i{
+    display: inline-block;
+    text-decoration: none;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    margin-right: 10px;
+    text-align: center;
+    transition:all 300ms ease;
+}
+
+.Pie-pagina .Grupo-2{
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.Pie-pagina .Grupo-2 small{
+    font-size: 15px;
+}
